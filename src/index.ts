@@ -1,28 +1,23 @@
-declare namespace global {
-  const window: { performance: { now: () => number } }
-  const process: { hrtime: number[] }
-}
+type HrTime = () => [number, number]
 
-const haveGlobal = (typeof global !== 'undefined')
-const np = haveGlobal && global.window && window.performance
-        && performance.now && performance || false
-const nowMicro = global.process && process.hrtime
-    ? () => {
-      const hrTime = process.hrtime()
-      return hrTime[0] * 1000000 + hrTime[1] / 1000
+const proc = (globalThis as { process?: { hrtime?: HrTime } }).process
+const hrtime = proc?.hrtime?.bind(proc)
+const perf = globalThis.performance as Performance | undefined
+
+/** Returns the current time in microseconds, from the most precise clock that is available. */
+export const nowMicro: () => number = hrtime
+  ? () => {
+      const [sec, nsec] = hrtime()
+      return sec * 1000000 + nsec / 1000
     }
-    // see https://developer.mozilla.org/en-US/docs/Web/API/Performance/now
-    : np
-      ? () => np.now() * 1000
-      : () => Date.now() * 1000
+  : // see https://developer.mozilla.org/en-US/docs/Web/API/Performance/now
+    perf?.now
+    ? () => perf.now() * 1000
+    : () => Date.now() * 1000
 
-export { nowMicro }
-
+/** Measures the elapsed time in microseconds since construction or the last `reset()`. */
 export default class Timer {
-
-  constructor() {
-    this.reset()
-  }
+  private _start: number = nowMicro()
 
   get µs(): number {
     return nowMicro() - this._start
@@ -35,7 +30,4 @@ export default class Timer {
   public reset(): void {
     this._start = nowMicro()
   }
-
-  private _start: number
-
 }

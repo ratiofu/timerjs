@@ -1,12 +1,15 @@
 # timerjs
+
 Precision Timer for JavaScript projects
 
 ## Install
+
 ```bash
-yarn add @ratiofu/timerjs
+pnpm add @ratiofu/timerjs
 ```
 
 ## Use
+
 ```javascript
 import Timer from '@ratiofu/timerjs'
 

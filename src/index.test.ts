@@ -1,19 +1,9 @@
-import { assert } from 'chai'
-import 'mocha'
+import { expect, test } from 'vite-plus/test'
 
 import Timer from './index'
 
-describe('Timer', function() {
-
-  it('tracks the time and resets', function(done: () => void) {
-    const timer = new Timer()
-
-    setTimeout(
-      () => {
-        assert.isAbove(timer.µs, 5000)
-        done()
-      },
-      10)
-  })
-
+test('tracks the time', async () => {
+  const timer = new Timer()
+  await new Promise((resolve) => setTimeout(resolve, 10))
+  expect(timer.µs).toBeGreaterThan(5000)
 })
