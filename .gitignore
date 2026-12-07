@@ -5,6 +5,7 @@ coverage/
 *.tgz
 .env
 .idea/
+.DS_Store
 
 # agent guidance
 CLAUDE.md
