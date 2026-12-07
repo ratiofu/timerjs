@@ -9,3 +9,4 @@ coverage/
 # agent guidance
 CLAUDE.md
 AGENTS.md
+.DS_Store
