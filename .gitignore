@@ -5,3 +5,7 @@ coverage/
 *.tgz
 .env
 .idea/
+
+# agent guidance
+CLAUDE.md
+AGENTS.md
